@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f0e6">
+<meta name="format-detection" content="telephone=no">
+<title>Mis XV Años | Victoria Antonieta</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f6f0e6;--crema-claro:#fffdf9;--cafe:#554438;--cafe-oscuro:#3f3028;--dorado:#ad8b59;--texto:#594a3f;--w:480px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#231c18}
+body{min-height:100vh;color:var(--texto);font-family:'Montserrat',sans-serif;overflow-x:hidden;max-width:var(--w);margin:0 auto;position:relative;isolation:isolate;box-shadow:0 0 70px rgba(0,0,0,.75)}
+/* FONDO ÚNICO: queda fijo mientras se hace scroll */
+body::before{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--w);height:100vh;height:100lvh;background:var(--crema) url("123.png") center/cover no-repeat;z-index:-1}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+.cover,.video-intro{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--w);height:100vh;height:100dvh}
+.cover{z-index:3000;background:url("fotovideo.png") center/cover no-repeat;cursor:pointer;border:0}
+.cover.hidden{display:none!important}
+.video-intro{z-index:9999;background:#000;overflow:hidden}
+.video-intro video{width:100%;height:100%;object-fit:cover}
+#invitation{display:none}
+#invitation.visible{display:block;animation:aparecer 1.2s cubic-bezier(.16,1,.3,1) both}
+.section{width:100%;padding:65px 22px;text-align:center}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{margin-bottom:12px;color:var(--dorado);font-size:13px;font-weight:500;letter-spacing:4px;line-height:1.6;text-transform:uppercase;text-shadow:0 1px 3px #fff}
+.section-title{margin-bottom:22px;color:var(--cafe);font:400 clamp(44px,12vw,60px)/1.2 'Great Vibes',cursive}
+.body-copy{font:400 21px/1.8 'Cormorant Garamond',serif;text-shadow:0 1px 2px rgba(255,255,255,.8)}
+.quote{font-style:italic}
+.ornament{display:flex;align-items:center;justify-content:center;gap:16px;margin:24px auto;color:var(--dorado)}
+.ornament::before,.ornament::after{content:"";width:50px;height:1px;background:linear-gradient(90deg,transparent,var(--dorado),transparent)}
+.hero-names{margin:15px 0;color:var(--cafe);font:400 clamp(52px,14vw,72px)/1.2 'Great Vibes',cursive;filter:drop-shadow(0 3px 6px rgba(85,68,56,.18))}
+.hero-date,.dress-code{color:var(--cafe);font-weight:500;letter-spacing:3px;line-height:1.8}
+.deco{width:140px;height:170px;object-fit:contain;margin:20px auto 0}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.count-item,.event-card,.bank-card,.action-item{border:1px solid rgba(173,139,89,.45);background:rgba(255,253,249,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:8px;box-shadow:0 10px 30px rgba(85,68,56,.08);transition:transform .35s ease}
+.count-item:hover,.event-card:hover,.action-item:hover{transform:translateY(-4px)}
+.count-item{padding:16px 4px}
+.count-number{display:block;color:var(--cafe);font:600 29px 'Cormorant Garamond',serif}
+.count-label{display:block;margin-top:6px;color:var(--dorado);font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.event-card,.action-item{padding:28px 18px}
+.event-card{margin-top:28px}
+.event-card h3,.action-item h3{margin-bottom:10px;color:var(--cafe);font:400 38px/1.3 'Great Vibes',cursive}
+.event-card p,.action-item p{margin-bottom:12px;font:400 20px/1.6 'Cormorant Garamond',serif}
+.event-image{width:220px;height:220px;object-fit:contain;margin:0 auto 15px}
+.bank-card{margin-top:24px;padding:24px 18px;text-align:left;font:400 19px/1.5 'Cormorant Garamond',serif}
+.bank-card div{margin-bottom:12px}
+.bank-card strong{color:var(--cafe)}
+.elegant-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:16px;padding:14px 24px;border:1px solid var(--dorado);border-radius:4px;background:linear-gradient(135deg,var(--dorado),#8e6c3d);color:#fff;font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 20px rgba(173,139,89,.35);transition:transform .35s ease}
+.elegant-button:hover{transform:translateY(-3px)}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.gallery-item{position:relative;overflow:hidden;aspect-ratio:4/5;border:2px solid rgba(173,139,89,.5);border-radius:6px;background:var(--crema-claro);box-shadow:0 10px 25px rgba(85,68,56,.12)}
+.gallery-item::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,253,249,.8);border-radius:4px;pointer-events:none}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gallery-item:hover img{transform:scale(1.08)}
+.dress-code{margin:16px 0;font:600 27px/1.4 'Cormorant Garamond',serif;letter-spacing:0}
+.colors{display:flex;justify-content:center;gap:30px;margin:22px 0 8px;font:600 18px 'Cormorant Garamond',serif}
+.color{display:block;width:70px;height:70px;margin-bottom:8px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--dorado),0 8px 18px rgba(0,0,0,.15);position:relative}
+.action-item{margin-top:22px}
+.action-icon{color:var(--dorado);font-size:28px}
+.song{width:100%;padding:12px;border:1px solid var(--dorado);border-radius:4px;background:#fff;color:var(--texto);font-size:16px;text-align:center}
+.final-photo-wrap{margin-bottom:32px;padding:10px;border:1px solid rgba(173,139,89,.65);border-radius:6px;background:rgba(255,253,249,.85);box-shadow:0 18px 40px rgba(85,68,56,.15)}
+.final-photo-wrap img{width:100%}
+.footer{padding:30px 15px;background:var(--cafe-oscuro);color:#fffaf2;text-align:center;font-size:9px;letter-spacing:2.5px;line-height:1.8}
+.music-button{position:fixed;left:calc(50% + var(--w)/2 - 60px);bottom:max(16px,env(safe-area-inset-bottom));z-index:4000;display:none;width:48px;height:48px;border:1px solid #fff;border-radius:50%;background:var(--cafe);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.4)}
+.music-button.visible{display:block}
+@media (max-width:500px){.music-button{left:auto;right:16px}}
+@keyframes aparecer{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.aparecer-texto{opacity:0;transform:translateY(35px);transition:opacity 1.1s ease,transform 1.1s ease}
+.aparecer-texto.visible-texto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.aparecer-texto{opacity:1;transform:none;transition:none}}
+
+/* MARCO DE ALICIA: las esquinas y dibujos conservan su proporción */
+:root{--s:calc(min(100vw, 480px) / 856);--cafe:#55305f;--cafe-oscuro:#3d2247;--dorado:#8a4f86;--texto:#3f3347}
+body::before{box-sizing:border-box;height:100vh;height:100dvh;background:none;border-style:solid;border-color:transparent;border-width:calc(var(--s)*430) calc(var(--s)*130) calc(var(--s)*330) calc(var(--s)*160);border-image:url("123.png") 36.3% 15.2% 27.9% 18.7% fill stretch}
+body{background:#f6f0e6;overflow:hidden}
+/* El texto se desplaza solo dentro del espacio libre del marco */
+#invitation{position:fixed;left:50%;translate:-50% 0;width:calc(min(100vw, 480px)*.68);top:calc(var(--s)*130);bottom:calc(var(--s)*320);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overflow-wrap:break-word;-webkit-mask-image:linear-gradient(transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+#invitation::-webkit-scrollbar{display:none}
+.section{padding:32px 4px}
+.hero{min-height:100%}
+.body-copy{font-size:18px;line-height:1.6;font-weight:500}
+.hero-names{font-size:clamp(31px,8.8vw,44px);line-height:1.35}
+.section-title{font-size:clamp(34px,10vw,46px)}
+.event-card h3,.action-item h3{font-size:30px}
+.eyebrow{font-size:11px;letter-spacing:2px}
+.hero-date{font-size:13px;letter-spacing:1px}
+.event-card,.action-item{padding:20px 10px}
+.event-image{max-width:100%}
+.countdown{gap:4px}
+.count-item{padding:10px 1px}
+.count-number{font-size:23px}
+.count-label{font-size:7px;letter-spacing:0}
+.elegant-button{max-width:100%;padding:12px;letter-spacing:1px;text-align:center;background:linear-gradient(135deg,#8a4f86,#55305f);border-color:#55305f}
+.gallery-grid{gap:8px}
+.deco{margin:10px auto}
+
+/* DETALLES DE ALICIA EN CSS3 */
+.reloj{width:74px;height:74px;margin:10px auto 22px;border-radius:50%;border:5px solid #b38b45;background:radial-gradient(circle,#55305f 4px,transparent 5px),#fffdf9;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.18);animation:pendulo 3s ease-in-out infinite alternate;transform-origin:50% -10px}
+.reloj::before,.reloj::after{content:"";position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;border-radius:2px;background:#55305f;transform-origin:50% 100%;animation:girar 6s linear infinite}
+.reloj::before{height:26px}
+.reloj::after{height:17px;animation-duration:72s}
+.naipes{display:flex;justify-content:center;margin:26px 0 6px}
+.naipes span{width:44px;height:62px;margin:0 -5px;display:grid;place-items:center;border:1px solid #b38b45;border-radius:6px;background:#fffdf9;color:#2f2436;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.15);transform-origin:50% 130%;animation:abanico 4s ease-in-out infinite alternate;rotate:var(--r)}
+.naipes .rojo{color:#a3244f}
+.lluvia{display:none;position:fixed;inset:0;max-width:480px;margin:auto;overflow:hidden;pointer-events:none;z-index:2}
+#invitation.visible~.lluvia{display:block}
+.lluvia i{position:absolute;top:-30px;font-style:normal;font-size:18px;color:#8a4f86;opacity:0;animation:caer 14s linear infinite}
+.credito{display:block;margin-top:12px;letter-spacing:1px}
+.credito a{display:inline-block;padding:6px 0;text-decoration:underline;font-weight:600}
+@keyframes pendulo{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes girar{to{transform:rotate(360deg)}}
+@keyframes abanico{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(-4px)}}
+@keyframes caer{0%{opacity:0;transform:translateY(0) rotate(0)}10%,85%{opacity:.4}100%{opacity:0;transform:translateY(105vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.reloj,.reloj::before,.reloj::after,.naipes span,.sombrero,.gato{animation:none}.lluvia{display:none!important}}
+.sombrero{width:110px;margin:30px auto 20px;display:block;animation:pendulo 3s ease-in-out infinite alternate}
+.gato{width:180px;max-width:100%;margin:0 auto 20px;display:block;animation:flotar 4s ease-in-out infinite alternate}
+@keyframes flotar{to{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<button class="cover" id="cover" aria-label="Abrir invitación"></button>
+<div class="video-intro" id="videoIntro" hidden>
+  <video id="weddingVideo" src="video.mp4" playsinline webkit-playsinline preload="auto" muted></video>
+</div>
+<audio id="weddingMusic" src="musica.mp3" loop preload="auto"></audio>
+<button class="music-button" id="musicButton" type="button" aria-label="Activar música" aria-pressed="false">♪</button>
+
+<main id="invitation">
+
+<section class="section hero">
+  <p class="body-copy"><strong>Gustavo Chávez Narváez</strong><br>y<br><strong>Olimpia Mendoza Tigse</strong></p>
+  <p class="body-copy" style="margin-top:16px">Tenemos la inmensa alegría de invitarte a celebrar un momento único y muy especial en la vida de nuestra hija.</p>
+  <div class="ornament"><span>✦</span></div>
+  <p class="eyebrow">Mis XV años</p>
+  <h1 class="hero-names">Victoria Antonieta<br>Chávez Mendoza</h1>
+  <p class="hero-date">27 · FEBRERO · 2027</p>
+  <img class="deco" src="descarga__10_-removebg-preview.png" alt="">
+</section>
+
+<section class="section">
+  <h2 class="section-title">Mi sueño</h2>
+  <p class="body-copy quote">«Hay sueños que nacen en el corazón y momentos que los convierten en realidad. Hoy comienza uno de los capítulos más hermosos de mi vida».</p>
+  <div class="naipes" aria-hidden="true"><span style="--r:-18deg">♠</span><span class="rojo" style="--r:-6deg">♥</span><span style="--r:6deg">♣</span><span class="rojo" style="--r:18deg">♦</span></div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">Un sueño, mil recuerdos y una historia por contar</p>
+  <h2 class="section-title">Galería de fotografías</h2>
+  <p class="body-copy quote">«Desde siempre imaginé este día, soñé con cada detalle y esperé con ilusión este momento. Hoy ese sueño está a punto de hacerse realidad y quiero compartirlo contigo».</p>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="10.png" alt="Victoria, foto 1" loading="lazy"></div>
+    <div class="gallery-item"><img src="11.png" alt="Victoria, foto 2" loading="lazy"></div>
+    <div class="gallery-item"><img src="12.png" alt="Victoria, foto 3" loading="lazy"></div>
+    <div class="gallery-item"><img src="13.png" alt="Victoria, foto 4" loading="lazy"></div>
+    <div class="gallery-item"><img src="14.png" alt="Victoria, foto 5" loading="lazy"></div>
+    <div class="gallery-item"><img src="15.png" alt="Victoria, foto 6" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">Reserva la fecha</p>
+  <div class="reloj" aria-hidden="true"></div>
+  <h2 class="section-title">Falta muy poco</h2>
+  <p class="hero-date">SÁBADO 27 DE FEBRERO DE 2027</p>
+  <div class="countdown" aria-label="Cuenta regresiva">
+    <div class="count-item"><span class="count-number" id="days">00</span><span class="count-label">Días</span></div>
+    <div class="count-item"><span class="count-number" id="hours">00</span><span class="count-label">Horas</span></div>
+    <div class="count-item"><span class="count-number" id="minutes">00</span><span class="count-label">Minutos</span></div>
+    <div class="count-item"><span class="count-number" id="seconds">00</span><span class="count-label">Segundos</span></div>
+  </div>
+  <p class="body-copy" style="margin-top:24px">¡Una noche para celebrar, soñar y crear recuerdos inolvidables!</p>
+  <a class="elegant-button" id="guardar" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mis%20XV%20A%C3%B1os%20-%20Victoria%20Antonieta&amp;dates=20270228T010000Z/20270228T050000Z&amp;location=Bankers%20Club%2C%20Edificio%20La%20Previsora%2C%20Malec%C3%B3n%20Sim%C3%B3n%20Bol%C3%ADvar%20y%209%20de%20Octubre%2C%20Guayaquil" target="_blank" rel="noopener noreferrer">Guarda la fecha</a>
+</section>
+<img class="deco" src="descarga__10_-removebg-preview.png" alt="">
+
+<section class="section">
+  <p class="eyebrow">Acompáñame a celebrar</p>
+  <h2 class="section-title">Detalles de la celebración</h2>
+  <article class="event-card">
+    <img class="event-image" src="Gemini_Generated_Image_si5ieosi5ieosi5i.jpeg" alt="Celebración" loading="lazy">
+    <h3>Bankers Club</h3>
+    <p>Edificio La Previsora<br>Malecón Simón Bolívar y avenida 9 de Octubre, Guayaquil, Ecuador.</p>
+    <p><strong>Hora:</strong> 20h00</p>
+    <a class="elegant-button" href="https://maps.app.goo.gl/JfXehZ8zV8ST9geR6" target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps</a>
+  </article>
+</section>
+
+<section class="section">
+  <p class="eyebrow">Un detalle especial para recordar este día</p>
+  <h2 class="section-title">Lluvia de sobres</h2>
+  <img class="event-image" src="banco.png" alt="Lluvia de sobres" loading="lazy">
+  <p class="body-copy quote">«Lo más bonito de esta noche será compartir contigo la alegría de este momento tan esperado. Como parte de esta celebración, he preparado con mucho cariño una lluvia de sobres, cuyo aporte será destinado a mis nuevos sueños y proyectos. Cada detalle será recibido con enorme ilusión y gratitud».</p>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Transferencia bancaria</h2>
+  <p class="body-copy">El obsequio destinado a celebrar mis quince años será recibido mediante transferencia o depósito bancario a la siguiente cuenta:</p>
+  <div class="bank-card">
+    <div><strong>Banco:</strong> ______________________</div>
+    <div><strong>Tipo de cuenta:</strong> ______________</div>
+    <div><strong>Número de cuenta:</strong> ____________</div>
+    <div><strong>Titular:</strong> _____________________</div>
+    <div><strong>Cédula:</strong> ______________________</div>
+    <div><strong>Correo electrónico:</strong> __________</div>
+  </div>
+  <p class="body-copy" style="margin-top:24px">¡Agradezco de todo corazón tu generosidad, cariño y por ser parte de este sueño tan especial! Tu detalle será recibido con muchísima ilusión y gratitud. 💗</p>
+</section>
+
+<section class="section">
+  <p class="eyebrow">Dress code</p>
+  <h2 class="section-title">Código de vestimenta</h2>
+  <img class="event-image" src="Dresscode_Mon___Ivan-removebg-preview.png" alt="Código de vestimenta" loading="lazy" style="height:160px">
+  <p class="dress-code">Formal y Elegante</p>
+  <p class="body-copy">Te invitamos a lucir tu mejor traje y acompañarnos con toda la elegancia que merece esta noche.</p>
+  <div class="ornament"><span>✦</span></div>
+  <p class="body-copy"><strong>Un detalle especial:</strong> Para mantener la armonía y distinción de esta celebración, los colores celeste y azul estarán reservados exclusivamente para la quinceañera y su familia. Por ello, te agradeceremos elegir otros tonos para tu vestimenta. 💗</p>
+  <p class="dress-code">Colores a evitar</p>
+  <div class="colors">
+    <div><span class="color" style="background:#9fd3f0"></span>Celeste</div>
+    <div><span class="color" style="background:#1f4e9c"></span>Azul</div>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">Comparte este momento</p>
+  <h2 class="section-title">Detalles especiales</h2>
+  <article class="action-item">
+    <div class="action-icon">♫</div>
+    <h3>¡Quiero escuchar tu canción favorita!</h3>
+    <p>Ayúdame a crear la playlist de una noche inolvidable.</p>
+    <p>Comparte esa canción que no puede faltar para bailar, cantar y disfrutar juntos. ¡Quiero que la música también tenga un poquito de ti!</p>
+    <!-- Reemplaza el enlace por el de tu playlist de YouTube -->
+    <a class="elegant-button" href="https://www.youtube.com/playlist?list=PLBkNp_yGmcqg&jct=LU7y1x0tZh73YB0z2LLA-w" target="_blank" rel="noopener noreferrer">Sugerir canción</a>
+  </article>
+  <article class="action-item">
+    <div class="action-icon">▧</div>
+    <h3>¡Comparte tus fotografías!</h3>
+    <p>La magia de esta noche también estará en los recuerdos que construyamos juntos.</p>
+    <p>Comparte tus fotografías y ayúdame a guardar cada sonrisa, abrazo y momento especial de esta celebración. ¡Quiero revivir esta noche a través de tus recuerdos!</p>
+    <!-- Reemplaza el enlace por el de tu carpeta compartida de Drive -->
+    <a class="elegant-button" href="https://drive.google.com/drive/folders/1r_pHQqYLWAse3wXq5GRygeeDzOJvNK6i?usp=sharing" target="_blank" rel="noopener noreferrer">Compartir fotos</a>
+  </article>
+</section>
+<img class="deco" src="descarga__10_-removebg-preview.png" alt="">
+
+<section class="section">
+  <p class="eyebrow">Confirmación de asistencia</p>
+  <h2 class="section-title">¡No puedes faltar!</h2>
+  <p class="body-copy">Será una inmensa alegría contar con tu compañía en esta noche tan esperada.</p>
+  <p class="body-copy">Por favor, confirma tu asistencia a través de WhatsApp para que podamos esperarte y preparar cada detalle de esta celebración.</p>
+  <a class="elegant-button" href="https://wa.me/593967776899?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Victoria" target="_blank" rel="noopener noreferrer">Confirmar por WhatsApp</a>
+  <svg class="sombrero" viewBox="0 0 120 100" aria-hidden="true"><path d="M32 78 22 14Q60 0 98 14L88 78Z" fill="#3f7a55"/><path d="M29 58Q60 68 91 58L89 74Q60 84 31 74Z" fill="#8a4f86"/><ellipse cx="60" cy="80" rx="54" ry="13" fill="#2f5c40"/><g transform="rotate(10 80 52)"><rect x="66" y="40" width="28" height="20" rx="2" fill="#fffdf9" stroke="#b38b45"/><text x="80" y="55" text-anchor="middle" font-size="13" fill="#3f3347">10/6</text></g></svg>
+
+</section>
+
+<section class="section">
+  <h2 class="section-title">¡Te espero con todo mi cariño!</h2>
+  <p class="body-copy quote">«Los mejores recuerdos no se planean solamente, se viven y se comparten con las personas que más queremos».</p>
+  <div class="ornament"><span>♡</span></div>
+  <p class="body-copy">Estoy contando los días para vivir esta noche mágica, llena de alegría, música, ilusión y momentos que guardaré por siempre en mi corazón.</p>
+  <p class="eyebrow" style="margin-top:24px">Con mucho cariño</p>
+  <p class="hero-names">Victoria Antonieta<br>Chávez Mendoza</p>
+  <p class="hero-date">27 DE FEBRERO DE 2027 💗</p>
+</section>
+<img class="deco" src="descarga__10_-removebg-preview.png" alt="">
+
+<footer class="footer">VICTORIA ANTONIETA · MIS XV AÑOS · 27 FEBRERO 2027
+  <span class="credito">Realizado por <a href="https://www.instagram.com/paginas_web_loja/" target="_blank" rel="noopener noreferrer">Páginas Web Loja</a></span>
+</footer>
+</main>
+<div class="lluvia" aria-hidden="true"><i style="left:12%;animation-delay:0s">♠</i><i style="left:30%;animation-delay:5s">♥</i><i style="left:52%;animation-delay:9s">♣</i><i style="left:70%;animation-delay:2s">♦</i><i style="left:86%;animation-delay:7s">♥</i><i style="left:42%;animation-delay:12s">🗝</i></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cover = $("cover"), videoIntro = $("videoIntro"), video = $("weddingVideo");
+const invitation = $("invitation"), music = $("weddingMusic"), musicButton = $("musicButton");
+let iniciado = false, abierta = false;
+
+cover.addEventListener("click", async () => {
+  if (iniciado) return;
+  iniciado = true;
+  videoIntro.hidden = false;
+  music.play().catch(e => console.warn(e));
+  try {
+    await video.play();
+    cover.classList.add("hidden");
+  } catch (e) {
+    iniciado = false;
+    music.pause();
+    videoIntro.hidden = true;
+    alert("No se pudo reproducir el video. Verifica que video.mp4 esté en la carpeta raíz.");
+  }
+});
+
+video.addEventListener("ended", () => {
+  if (abierta) return;
+  abierta = true;
+  videoIntro.hidden = true;
+  invitation.classList.add("visible");
+  musicButton.classList.add("visible");
+  window.scrollTo(0, 0);
+  music.play().catch(e => console.warn(e));
+});
+
+function actualizarBoton() {
+  const sonando = !music.paused;
+  musicButton.textContent = sonando ? "Ⅱ" : "♪";
+  musicButton.setAttribute("aria-label", sonando ? "Pausar música" : "Activar música");
+  musicButton.setAttribute("aria-pressed", sonando);
+}
+musicButton.addEventListener("click", () => music.paused ? music.play().catch(e => console.warn(e)) : music.pause());
+music.addEventListener("play", actualizarBoton);
+music.addEventListener("pause", actualizarBoton);
+
+
+const fecha = new Date("2027-02-27T20:00:00-05:00").getTime();
+function contar() {
+  const d = Math.max(0, fecha - Date.now());
+  const v = [d / 86400000, d % 86400000 / 3600000, d % 3600000 / 60000, d % 60000 / 1000];
+  ["days", "hours", "minutes", "seconds"].forEach((id, i) => $(id).textContent = String(Math.floor(v[i])).padStart(2, "0"));
+}
+// En iPhone y iPad se abre el calendario del teléfono
+if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { $("guardar").href = "evento.ics"; $("guardar").removeAttribute("target"); }
+contar();
+setInterval(contar, 1000);
+
+const elementos = document.querySelectorAll(".eyebrow,.section-title,.hero-names,.hero-date,.body-copy,.ornament,.count-item,.event-card,.bank-card,.gallery-item,.action-item,.final-photo-wrap,.colors");
+const observador = new IntersectionObserver((entradas, obs) => entradas.forEach(en => {
+  if (en.isIntersecting) {
+    en.target.classList.add("visible-texto");
+    obs.unobserve(en.target);
+  }
+}), { threshold: 0.1 });
+elementos.forEach((el, i) => {
+  el.classList.add("aparecer-texto");
+  el.style.transitionDelay = (i % 4) * 0.1 + "s";
+  observador.observe(el);
+});
+</script>
+</body>
+</html>
