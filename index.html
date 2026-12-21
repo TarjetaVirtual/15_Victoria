@@ -221,7 +221,6 @@ button,input{font-family:inherit}
     <div class="count-item"><span class="count-number" id="minutes">00</span><span class="count-label">Minutos</span></div>
     <div class="count-item"><span class="count-number" id="seconds">00</span><span class="count-label">Segundos</span></div>
   </div>
-  <a class="elegant-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mis+XV+A%C3%B1os+Victoria+Antonieta&dates=20270228T010000Z/20270228T060000Z&details=Celebraci%C3%B3n+de+los+XV+a%C3%B1os+de+Victoria+Antonieta&location=Bankers+Club,+Guayaquil,+Ecuador" target="_blank" rel="noopener noreferrer">GUARDAR FECHA</a>
   <p class="body-copy" style="margin-top:24px">¡Una noche para celebrar, soñar y crear recuerdos inolvidables!</p>
 </section>
 <img class="deco" src="descarga__10_-removebg-preview.png" alt="">
@@ -377,7 +376,7 @@ button,input{font-family:inherit}
   music.addEventListener("pause", actualizarBoton);
 
   /* Cuenta regresiva */
-  var fecha = new Date(2027, 1, 27, 20, 0, 0).getTime();
+  var fecha = new Date("2027-02-27T20:00:00-05:00").getTime();
   function dos(n) { n = String(Math.floor(n)); return n.length < 2 ? "0" + n : n; }
   function contar() {
     var d = Math.max(0, fecha - Date.now());
