@@ -221,7 +221,6 @@ button,input{font-family:inherit}
     <div class="count-item"><span class="count-number" id="minutes">00</span><span class="count-label">Minutos</span></div>
     <div class="count-item"><span class="count-number" id="seconds">00</span><span class="count-label">Segundos</span></div>
   </div>
-  <a class="elegant-button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Mis+XV+A%C3%B1os+Victoria+Antonieta&dates=20270228T010000Z/20270228T060000Z&details=Celebraci%C3%B3n+de+los+XV+a%C3%B1os+de+Victoria+Antonieta&location=Bankers+Club,+Guayaquil,+Ecuador" target="_blank" rel="noopener noreferrer">GUARDAR FECHA</a>
   <p class="body-copy" style="margin-top:24px">¡Una noche para celebrar, soñar y crear recuerdos inolvidables!</p>
 </section>
 <img class="deco" src="descarga__10_-removebg-preview.png" alt="">
@@ -376,23 +375,35 @@ button,input{font-family:inherit}
   music.addEventListener("play", actualizarBoton);
   music.addEventListener("pause", actualizarBoton);
 
-  /* Cuenta regresiva */
-  var fecha = new Date(2027, 1, 27, 20, 0, 0).getTime();
-  function dos(n) { n = String(Math.floor(n)); return n.length < 2 ? "0" + n : n; }
-  function contar() {
-    var d = Math.max(0, fecha - Date.now());
-    $("days").textContent = dos(d / 86400000);
-    $("hours").textContent = dos((d % 86400000) / 3600000);
-    $("minutes").textContent = dos((d % 3600000) / 60000);
-    $("seconds").textContent = dos((d % 60000) / 1000);
-  }
-  /* En iPhone y iPad se abre el calendario del teléfono */
-  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-    $("guardar").href = "evento.ics";
-    $("guardar").removeAttribute("target");
-  }
-  contar();
-  setInterval(contar, 1000);
+
+ /* Cuenta regresiva: 27 de febrero de 2027 a las 20:00 */
+var fecha = new Date(2027, 1, 27, 20, 0, 0).getTime();
+
+function dos(n) {
+    n = String(Math.floor(n));
+    return n.length < 2 ? "0" + n : n;
+}
+
+function contar() {
+    var ahora = Date.now();
+    var diferencia = fecha - ahora;
+
+    if (diferencia <= 0) {
+        $("days").textContent = "00";
+        $("hours").textContent = "00";
+        $("minutes").textContent = "00";
+        $("seconds").textContent = "00";
+        return;
+    }
+
+    $("days").textContent = dos(diferencia / 86400000);
+    $("hours").textContent = dos((diferencia % 86400000) / 3600000);
+    $("minutes").textContent = dos((diferencia % 3600000) / 60000);
+    $("seconds").textContent = dos((diferencia % 60000) / 1000);
+}
+
+contar();
+setInterval(contar, 1000);
 
   /* Aparición de textos al hacer scroll (con respaldo si no hay IntersectionObserver) */
   var elementos = document.querySelectorAll(".eyebrow,.section-title,.hero-names,.hero-date,.body-copy,.ornament,.count-item,.event-card,.bank-card,.gallery-item,.action-item,.final-photo-wrap,.colors");
